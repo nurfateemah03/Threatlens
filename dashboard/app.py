@@ -33,6 +33,157 @@ st.set_page_config(
     layout="wide"
 )
 
+# --------------------------------------------------
+# THREATLENS VISUAL THEME
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+    :root {
+        --rose: #D98BAA;
+        --rose-light: #E9A9C1;
+        --rose-muted: #A87991;
+        --background: #17151B;
+        --surface: #26212A;
+        --surface-light: #302832;
+        --border: #493541;
+        --text: #F5EAF0;
+        --muted: #BDAAB4;
+    }
+
+    /* Main application */
+    .stApp {
+        background-color: var(--background);
+        color: var(--text);
+    }
+
+    [data-testid="stHeader"] {
+        background-color: rgba(23, 21, 27, 0.95);
+    }
+
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+        max-width: 1450px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+        color: var(--text) !important;
+        letter-spacing: -0.4px;
+    }
+
+    p, label, .stMarkdown {
+        color: var(--text);
+    }
+
+    [data-testid="stCaptionContainer"] {
+        color: var(--muted);
+    }
+
+    /* Metric cards */
+    [data-testid="stMetric"] {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: var(--muted) !important;
+        font-size: 0.85rem;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: var(--rose-light) !important;
+        font-weight: 700;
+    }
+
+    /* Containers and cards */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: var(--surface);
+        border-color: var(--border) !important;
+        border-radius: 12px;
+    }
+
+    /* Expanders */
+    [data-testid="stExpander"] {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+    }
+
+    [data-testid="stExpander"] summary {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    /* Buttons */
+    .stButton > button,
+    .stDownloadButton > button,
+    [data-testid="stFormSubmitButton"] > button {
+        background-color: var(--rose);
+        color: #241820;
+        border: 1px solid var(--rose);
+        border-radius: 8px;
+        font-weight: 650;
+        transition: all 0.2s ease;
+    }
+
+    .stButton > button:hover,
+    .stDownloadButton > button:hover,
+    [data-testid="stFormSubmitButton"] > button:hover {
+        background-color: var(--rose-light);
+        color: #241820;
+        border-color: var(--rose-light);
+    }
+
+    /* Inputs */
+    .stTextInput input,
+    .stTextArea textarea,
+    [data-baseweb="select"] > div {
+        background-color: var(--surface-light);
+        color: var(--text);
+        border-color: var(--border);
+        border-radius: 8px;
+    }
+
+    /* Dataframes */
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    /* Dividers */
+    hr {
+        border-color: var(--border);
+    }
+
+    /* Links and interactive accents */
+    a {
+        color: var(--rose-light) !important;
+    }
+
+    /* Code blocks */
+    [data-testid="stCode"] {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+    }
+
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background-color: #201B23;
+        border-right: 1px solid var(--border);
+    }
+
+    /* Selection and focus */
+    *:focus-visible {
+        outline-color: var(--rose) !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 
 def display_json(value):
     """Display JSON whether the database returned a string or object."""
@@ -90,8 +241,37 @@ def display_evidence_event(event):
 def main():
     initialize_db()
 
-    st.title("🛡️ ThreatLens")
-    st.caption("Automated Threat Detection & Intelligence Platform")
+    st.markdown(
+        """
+        <div style="padding: 8px 0 22px 0;">
+            <div style="
+                color: #E9A9C1;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                margin-bottom: 8px;
+            ">
+                SECURITY OPERATIONS PLATFORM
+            </div>
+            <div style="
+                color: #F5EAF0;
+                font-size: 38px;
+                font-weight: 750;
+                letter-spacing: -1.5px;
+            ">
+                ThreatLens<span style="color:#D98BAA;">.</span>
+            </div>
+            <div style="
+                color: #BDAAB4;
+                font-size: 15px;
+                margin-top: 5px;
+            ">
+                Automated Threat Detection & Intelligence
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     
     # --------------------------------------------------
@@ -170,12 +350,29 @@ def main():
 
             severity_counts = severity_counts.sort_values("Severity")
 
+            severity_colors = {
+                "critical": "#D96B78",
+                "high": "#D98BAA",
+                "medium": "#D9B17C",
+                "low": "#83B8A4",
+            }
+
             fig_severity = px.bar(
                 severity_counts,
                 x="Severity",
                 y="Alert Count",
                 color="Severity",
                 title="Distribution of Detection Alerts",
+                color_discrete_map=severity_colors,
+                template="plotly_dark",
+            )
+
+            fig_severity.update_layout(
+                paper_bgcolor="#26212A",
+                plot_bgcolor="#26212A",
+                font_color="#F5EAF0",
+                title_font_color="#E9A9C1",
+                margin=dict(l=15, r=15, t=55, b=15),
             )
 
             st.plotly_chart(
@@ -201,6 +398,16 @@ def main():
                 y="Detection Rule",
                 orientation="h",
                 title="Most Frequently Triggered Rules",
+                color_discrete_sequence=["#D98BAA"],
+                template="plotly_dark",
+            )
+
+            fig_rules.update_layout(
+                paper_bgcolor="#26212A",
+                plot_bgcolor="#26212A",
+                font_color="#F5EAF0",
+                title_font_color="#E9A9C1",
+                margin=dict(l=15, r=15, t=55, b=15),
             )
 
             st.plotly_chart(
@@ -238,8 +445,17 @@ def main():
                 x="Technique",
                 y="Alert Count",
                 title="Alerts by MITRE ATT&CK Technique",
+                color_discrete_sequence=["#D98BAA"],
+                template="plotly_dark",
             )
 
+            fig_mitre.update_layout(
+                paper_bgcolor="#26212A",
+                plot_bgcolor="#26212A",
+                font_color="#F5EAF0",
+                title_font_color="#E9A9C1",
+                margin=dict(l=15, r=15, t=55, b=65),
+            )
             st.plotly_chart(
                 fig_mitre,
                 use_container_width=True,
